@@ -1,5 +1,10 @@
 # Sistema de Gestión para una Clínica
 
+**URL pública:** https://mi-clinica.duckdns.org
+**Infraestructura:** AWS EC2 t3.small · Ubuntu 24.04 LTS · aaPanel · PHP 8.4 · MariaDB 10.11 · HTTPS con Let's Encrypt
+
+![Arquitectura de despliegue](docs/arquitectura.png)
+
 Aplicación web para administrar una clínica: pacientes, doctores y horarios, citas con calendario, triaje, historia clínica con consultas y recetas, farmacia con inventario por lotes, facturación (boletas y facturas), hospitalización con mapa de camas, auditoría y configuración.
 
 Está hecha en **PHP 8.2 + MariaDB** con una arquitectura **MVC propia**, sin frameworks ni Composer.
@@ -22,6 +27,7 @@ Está hecha en **PHP 8.2 + MariaDB** con una arquitectura **MVC propia**, sin fr
 12. [Base de datos](#12-base-de-datos)
 13. [Módulos y roles](#13-módulos-y-roles)
 14. [Repositorio Git](#14-repositorio-git)
+15. [Respaldo y monitoreo](#15-respaldo-y-monitoreo)
 
 ---
 
@@ -264,3 +270,17 @@ git push -u origin main
 ```
 
 Antes del primer commit, conviene comprobar con `git status` que **`.env` no aparezca** en la lista; está excluido en `.gitignore`.
+
+## 15. Respaldo y monitoreo
+
+| Elemento | Detalle |
+|---|---|
+| Backup de la base de datos | Tarea Cron de aaPanel, diaria a las 02:00, conserva 7 copias |
+| Backup del proyecto | `scripts/backup.sh` en una tarea Cron de aaPanel, diario a las 02:30, conserva 7 copias |
+| Copia fuera de la instancia | Bucket privado de Amazon S3, con un rol IAM que solo tiene acceso a ese bucket |
+| RPO | 24 horas |
+| RTO | 1 hora |
+| Monitoreo | Alarma de Amazon CloudWatch con notificación por correo |
+| Renovación SSL | Tarea automática de aaPanel para Let's Encrypt |
+
+Diagrama entidad-relación (tablas principales): [docs/diagrama-er.png](docs/diagrama-er.png)
