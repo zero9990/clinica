@@ -5,7 +5,7 @@
 # Requiere la AWS CLI y un rol IAM en la instancia con acceso solo al bucket.
 
 DEST=/www/backup/proyecto
-BUCKET=s3://TU_BUCKET   # reemplazar por el nombre real del bucket
+BUCKET=s3://mi-clinica-bakup-2026-02-12-26   # bucket privado en us-east-1
 
 mkdir -p "$DEST"
 FECHA=$(date +%F_%H%M)
