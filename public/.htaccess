@@ -1,0 +1,10 @@
+# Rutas limpias en Apache (XAMPP): todo lo que no sea un archivo real va a index.php
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# No listar el contenido de las carpetas
+Options -Indexes

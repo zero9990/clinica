@@ -1,0 +1,15 @@
+# Protección cuando Apache apunta a la raíz del proyecto (XAMPP: http://localhost/clinica/).
+# En el servidor la raíz del sitio debe ser /public y este archivo no se usa.
+
+# Archivos ocultos (.env, .git...) y respaldos: prohibidos
+<FilesMatch "^\.|\.(sql|log|md)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Código fuente, configuración, base de datos y logs: prohibidos desde el navegador
+    RewriteRule ^(app|config|database|routes|storage)(/|$) - [F,L]
+</IfModule>
+
+Options -Indexes

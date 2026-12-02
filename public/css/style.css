@@ -1,0 +1,29 @@
+body { background: #f4f6f9; min-height: 100vh; display: flex; flex-direction: column; }
+
+.topbar { background: var(--color-primario); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: .6rem 1.2rem; }
+.topbar .marca { display: flex; align-items: center; font-weight: 600; font-size: 1.1rem; }
+.topbar .marca img { height: 36px; margin-right: .6rem; }
+
+.layout { display: flex; flex: 1; }
+.sidebar { width: 230px; background: #fff; border-right: 1px solid #e3e6ea; padding: 1rem 0; }
+.sidebar a { display: block; padding: .65rem 1.2rem; color: #333; text-decoration: none; }
+.sidebar a:hover, .sidebar a.activo { background: var(--color-primario); color: #fff; }
+.sidebar i { margin-right: .5rem; }
+
+.contenido { flex: 1; padding: 1.5rem; min-width: 0; }
+.pie { text-align: center; padding: .8rem; font-size: .85rem; color: #777; background: #fff; border-top: 1px solid #e3e6ea; }
+
+.btn-primary { background: var(--color-primario); border-color: var(--color-primario); }
+.btn-primary:hover { filter: brightness(.9); background: var(--color-primario); border-color: var(--color-primario); }
+
+@media (max-width: 768px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; }
+}
+/* Evita que los menús desplegables se corten dentro de las tablas */
+.table-responsive { overflow: visible; }
+
+@media (max-width: 768px) {
+    /* En pantallas pequeñas la tabla sí necesita scroll horizontal */
+    .table-responsive { overflow-x: auto; }
+}

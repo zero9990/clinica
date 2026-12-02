@@ -1,0 +1,19 @@
+# Credenciales y configuración local (se versiona solo .env.example)
+.env
+
+# Dependencias de Composer (si algún día se usan)
+vendor/
+
+# Logs de la aplicación (se conserva la carpeta)
+storage/logs/*
+!storage/logs/.gitkeep
+
+# Logos subidos desde Configuración (se conserva la carpeta)
+public/images/logos/*
+!public/images/logos/.gitkeep
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,4 @@
+.login-body { background: #f4f6f9; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+.login-card { background: #fff; width: 100%; max-width: 380px; padding: 2rem; border-radius: 10px; border-top: 5px solid var(--color-primario); box-shadow: 0 4px 16px rgba(0, 0, 0, .1); }
+.login-logo { display: block; max-height: 70px; margin: 0 auto 1rem; }
+.btn-primary { background: var(--color-primario); border-color: var(--color-primario); }
