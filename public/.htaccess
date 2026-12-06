@@ -8,3 +8,20 @@
 
 # No listar el contenido de las carpetas
 Options -Indexes
+
+# ===== A1 – Cabeceras de seguridad (Gestión de Calidad Web) =====
+<IfModule mod_headers.c>
+    # Qué recursos puede cargar la página: solo el propio sitio y el CDN de Bootstrap
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    # Obliga a usar HTTPS durante 1 año (en HTTP local el navegador la ignora)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    # Impide que otro sitio muestre esta página dentro de un iframe (clickjacking)
+    Header always set X-Frame-Options "DENY"
+    # Impide que el navegador "adivine" el tipo de archivo
+    Header always set X-Content-Type-Options "nosniff"
+    # No enviar la URL completa a otros sitios
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # No revelar la versión de PHP
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+</IfModule>
