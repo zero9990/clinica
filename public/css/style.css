@@ -49,3 +49,5 @@ body { background: #f4f6f9; min-height: 100vh; display: flex; flex-direction: co
   .topbar { flex-wrap: wrap; gap: .4rem; }
   .usuario-info { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; font-size: .9rem; }
 }
+/* A6 – Reservar el espacio de cada ícono antes de que cargue su fuente (evita CLS) */
+i.bi { display: inline-block; width: 1em; height: 1em; line-height: 1; vertical-align: -.125em; }
