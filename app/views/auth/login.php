@@ -29,8 +29,8 @@ $colorPrimario = $clinica['color_primario'] ?? '#0d6efd';
         <form method="POST" action="<?= e(url('login-procesar')) ?>">
             <?= campoCsrf() ?>
             <div class="mb-3">
-                <label class="form-label">Usuario</label>
-                <input type="text" name="usuario" class="form-control" required autofocus>
+                <label class="form-label" for="usuario">Usuario</label>
+                <input type="text" name="usuario" id="usuario" class="form-control" required autofocus>
             </div>
             <div class="mb-3">
                 <label class="form-label" for="password">Contraseña</label>
