@@ -11,7 +11,7 @@ body { background: #f4f6f9; min-height: 100vh; display: flex; flex-direction: co
 .sidebar i { margin-right: .5rem; }
 
 .contenido { flex: 1; padding: 1.5rem; min-width: 0; }
-.pie { text-align: center; padding: .8rem; font-size: .85rem; color: #777; background: #fff; border-top: 1px solid #e3e6ea; }
+.pie { text-align: center; padding: .8rem; font-size: .85rem; color: #6c757d; background: #fff; border-top: 1px solid #e3e6ea; }
 
 .btn-primary { background: var(--color-primario); border-color: var(--color-primario); }
 .btn-primary:hover { filter: brightness(.9); background: var(--color-primario); border-color: var(--color-primario); }
@@ -27,3 +27,6 @@ body { background: #f4f6f9; min-height: 100vh; display: flex; flex-direction: co
     /* En pantallas pequeñas la tabla sí necesita scroll horizontal */
     .table-responsive { overflow-x: auto; }
 }
+/* A2 – Contraste sobre el fondo gris #f4f6f9 (botones "Buscar" y enlaces "Limpiar"/"Hoy") */
+.btn-outline-secondary { --bs-btn-color: #495057; --bs-btn-border-color: #495057; }
+.btn-link { --bs-btn-color: #0a58ca; }

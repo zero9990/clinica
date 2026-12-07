@@ -28,7 +28,7 @@ require __DIR__ . '/../layouts/sidebar.php';
                 <td><?= e($c['numero_documento']) ?></td>
                 <td><?= e($c['paciente']) ?></td>
                 <td><?= e($c['medico']) ?></td>
-                <td><span class="badge" style="background:<?= e($c['color'] ?? '#6c757d') ?>"><?= e($c['estado']) ?></span></td>
+                <td><span class="badge" style="background:<?= e($c['color'] ?? '#6c757d') ?>;color:<?= colorTexto($c['color'] ?? '#6c757d') ?>"><?= e($c['estado']) ?></span></td>
                 <td>
                     <?php if ($c['prioridad']): ?>
                         <span class="badge bg-<?= e($c['prioridad'][1]) ?>"><?= e($c['prioridad'][0]) ?></span>

@@ -37,7 +37,7 @@ require __DIR__ . '/../layouts/sidebar.php';
                     <td><?= e(substr($c['hora_inicio'], 0, 5)) ?></td>
                     <td><?= e($c['paciente']) ?></td>
                     <td><?= e($c['medico']) ?></td>
-                    <td><span class="badge" style="background:<?= e($c['color'] ?? '#6c757d') ?>"><?= e($c['estado']) ?></span></td>
+                    <td><span class="badge" style="background:<?= e($c['color'] ?? '#6c757d') ?>;color:<?= colorTexto($c['color'] ?? '#6c757d') ?>"><?= e($c['estado']) ?></span></td>
                 </tr>
             <?php endforeach; ?>
             <?php if (!$citasHoy): ?>

@@ -75,6 +75,12 @@ class ConfiguracionController extends Controller
         if ($d['nombre_clinica'] === '' || !preg_match('/^#[0-9a-fA-F]{6}$/', $d['color_primario'])) {
             return 'El nombre y un color válido son obligatorios.';
         }
+                // A2: el texto del encabezado y del menú es blanco; el color debe contrastar al menos 4,5:1
+        $contraste = contrasteConBlanco($d['color_primario']);
+        if ($contraste < 4.5) {
+            return 'El color principal tiene poco contraste con el texto blanco (' . number_format($contraste, 2, ',', '') . ':1). '
+                 . 'Elige un tono más oscuro: se necesita al menos 4,5:1 (por ejemplo #0a58ca).';
+        }
         if ($d['ruc'] !== null && !preg_match('/^\d{11}$/', $d['ruc'])) {
             return 'El RUC debe tener 11 dígitos (aparece en comprobantes y recetas).';
         }

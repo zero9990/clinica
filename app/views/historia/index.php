@@ -37,7 +37,7 @@ require __DIR__ . '/_menu.php';
                         <span class="text-muted">Sin triaje</span>
                     <?php endif; ?>
                 </td>
-                <td><span class="badge" style="background:<?= e($c['color'] ?? '#6c757d') ?>"><?= e($c['estado']) ?></span></td>
+                <td><span class="badge" style="background:<?= e($c['color'] ?? '#6c757d') ?>;color:<?= colorTexto($c['color'] ?? '#6c757d') ?>"><?= e($c['estado']) ?></span></td>
                 <td class="text-end">
                     <a href="<?= e(url('historia-consulta&cita=' . ((int) $c['id_cita']))) ?>"
                        class="btn btn-sm <?= $c['id_consulta'] ? 'btn-outline-primary' : 'btn-primary' ?>">

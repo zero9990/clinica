@@ -36,7 +36,7 @@ require __DIR__ . '/../layouts/sidebar.php';
                 <td><?= e($c['paciente']) ?><br><small class="text-muted"><?= e($c['seguro'] ?? 'Particular') ?></small></td>
                 <td><?= e($c['medico']) ?></td>
                 <td><?= e($c['especialidad']) ?></td>
-                <td><span class="badge" style="background:<?= e($c['color'] ?? '#6c757d') ?>"><?= e($c['estado']) ?></span></td>
+                <td><span class="badge" style="background:<?= e($c['color'] ?? '#6c757d') ?>;color:<?= colorTexto($c['color'] ?? '#6c757d') ?>"><?= e($c['estado']) ?></span></td>
                 <td class="text-end">
                     <?php if ($c['puede_llegada']): ?>
                         <?= botonPost('cita-llegada', ['id' => (int) $c['id_cita']], '<i class="bi bi-person-check"></i> Registrar llegada',

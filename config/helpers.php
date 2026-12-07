@@ -231,7 +231,7 @@ function botonPost(string $ruta, array $datos, string $contenido, array $op = []
         $html .= '<input type="hidden" name="' . e($nombre) . '" value="' . e($valor) . '">';
     }
     $html .= '<button type="submit" class="' . e($op['clase'] ?? 'btn btn-sm btn-outline-secondary') . '"'
-           . (!empty($op['titulo']) ? ' title="' . e($op['titulo']) . '"' : '')
+           . (!empty($op['titulo']) ? ' title="' . e($op['titulo']) . '" aria-label="' . e($op['titulo']) . '"' : '')
            . (!empty($op['confirmar']) ? ' data-confirmar="' . e($op['confirmar']) . '"' : '')
            . '>' . $contenido . '</button></form>';
     return $html;
@@ -313,4 +313,27 @@ function requerirRol(array $roles): void
     if (!tieneRol($roles)) {
         mostrarError(403, 'No tienes permiso para entrar a esa sección.');
     }
+}
+
+// ===== A2 – Contraste (fórmula WCAG 2.1) =====
+// Luminancia relativa de un color #rrggbb (0 = negro, 1 = blanco)
+function luminancia(string $hex): float
+{
+    $hex = ltrim($hex, '#');
+    $canales = array_map(fn($i) => hexdec(substr($hex, $i, 2)) / 255, [0, 2, 4]);
+    $lin = array_map(fn($c) => $c <= 0.03928 ? $c / 12.92 : (($c + 0.055) / 1.055) ** 2.4, $canales);
+    return 0.2126 * $lin[0] + 0.7152 * $lin[1] + 0.0722 * $lin[2];
+}
+
+// Contraste del color frente al texto blanco (de 1 a 21; WCAG AA pide 4,5)
+function contrasteConBlanco(string $hex): float
+{
+    return 1.05 / (luminancia($hex) + 0.05);
+}
+
+// Devuelve el color de texto (blanco o negro) que mejor se lee sobre ese fondo
+function colorTexto(string $hex): string
+{
+    $l = luminancia($hex);
+    return (1.05 / ($l + 0.05)) >= (($l + 0.05) / 0.05) ? '#fff' : '#000';
 }
