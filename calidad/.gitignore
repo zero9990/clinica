@@ -1,0 +1,17 @@
+# Credenciales del usuario de prueba (nunca se suben)
+.env.test
+
+# Dependencias de npm (se reinstalan con: npm install)
+node_modules/
+
+# Salidas temporales de Playwright
+test-results/
+playwright-report/
+
+# Reportes HTML de Playwright: sus trazas (View Trace) graban lo que se escribe
+# en el login, incluida la contraseña de prueba. Como evidencia se conservan los
+# JSON (e2e-resultados.json) y las capturas del reporte.
+evidencias/**/e2e-html/
+
+# Archivos intermedios del generador del informe
+informe/_partes/
