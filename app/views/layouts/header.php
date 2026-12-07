@@ -8,9 +8,14 @@ $colorPrimario = $clinica['color_primario'] ?? '#0d6efd';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Sistema de gestión clínica (acceso restringido al personal).">
+    <link rel="icon" type="image/svg+xml" href="<?= e(asset('favicon.svg')) ?>">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <title><?= e($titulo ?? 'Inicio') ?> | <?= e($nombreClinica) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"></noscript>
     <link href="<?= e(asset('css/style.css')) ?>" rel="stylesheet">
     <link href="<?= e(asset('css/dashboard.css')) ?>" rel="stylesheet">
     <style>:root { --color-primario: <?= e($colorPrimario) ?>; }</style>
