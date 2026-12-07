@@ -31,11 +31,12 @@ require __DIR__ . '/../layouts/sidebar.php';
                 <td><?= e($p['email']) ?></td>
                 <td><span class="badge bg-<?= $p['estado'] ? 'success' : 'secondary' ?>"><?= $p['estado'] ? 'Activo' : 'Inactivo' ?></span></td>
                 <td class="text-end">
-                    <a href="<?= e(url('paciente-ficha&id=' . ((int) $p['id_paciente']))) ?>" class="btn btn-sm btn-outline-info" title="Ficha"><i class="bi bi-eye"></i></a>
-                    <a href="<?= e(url('paciente-editar&id=' . ((int) $p['id_paciente']))) ?>" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                    <?php $nombre = $p['apellido_paterno'] . ' ' . $p['nombres']; ?>
+                    <a href="<?= e(url('paciente-ficha&id=' . ((int) $p['id_paciente']))) ?>" class="btn btn-sm btn-outline-info" title="Ver ficha" aria-label="Ver ficha de <?= e($nombre) ?>"><i class="bi bi-eye" aria-hidden="true"></i></a>
+                    <a href="<?= e(url('paciente-editar&id=' . ((int) $p['id_paciente']))) ?>" class="btn btn-sm btn-outline-primary" title="Editar" aria-label="Editar paciente <?= e($nombre) ?>"><i class="bi bi-pencil" aria-hidden="true"></i></a>
                     <?= botonPost('paciente-estado', ['id' => (int) $p['id_paciente'], 'estado' => $p['estado'] ? 0 : 1],
-                        '<i class="bi bi-' . ($p['estado'] ? 'x-circle' : 'check-circle') . '"></i>',
-                        ['clase' => 'btn btn-sm btn-outline-' . ($p['estado'] ? 'danger' : 'success'), 'confirmar' => '¿Cambiar el estado de este paciente?']) ?>
+                        '<i class="bi bi-' . ($p['estado'] ? 'x-circle' : 'check-circle') . '" aria-hidden="true"></i>',
+                        ['clase' => 'btn btn-sm btn-outline-' . ($p['estado'] ? 'danger' : 'success'), 'confirmar' => '¿Cambiar el estado de este paciente?', 'titulo' => $p['estado'] ? 'Desactivar paciente' : 'Activar paciente']) ?>
                 </td>
             </tr>
         <?php endforeach; ?>
