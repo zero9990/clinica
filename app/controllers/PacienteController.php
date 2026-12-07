@@ -139,6 +139,15 @@ class PacienteController extends Controller
         if ($d['numero_documento'] === '') {
             return 'El número de documento es obligatorio.';
         }
+        if ($d['id_tipo_documento'] === 1 && !preg_match('/^\d{8}$/', $d['numero_documento'])) {
+            return 'El DNI debe tener exactamente 8 dígitos (solo números).';
+        }
+        if ($d['id_tipo_documento'] === 2 && !preg_match('/^[A-Za-z0-9]{9,12}$/', $d['numero_documento'])) {
+            return 'El carné de extranjería debe tener de 9 a 12 letras o números.';
+        }
+        if ($d['id_tipo_documento'] === 3 && !preg_match('/^[A-Za-z0-9]{6,12}$/', $d['numero_documento'])) {
+            return 'El pasaporte debe tener de 6 a 12 letras o números.';
+        }
         if ($d['fecha_nacimiento'] === '') {
             return 'La fecha de nacimiento es obligatoria.';
         }
@@ -151,7 +160,10 @@ class PacienteController extends Controller
         if (!in_array($d['sexo'], ['M', 'F'], true)) {
             return 'Selecciona el sexo.';
         }
-        if ($d['email'] !== null && !filter_var($d['email'], FILTER_VALIDATE_EMAIL)) {
+        if ($d['telefono'] !== null && !preg_match('/^\d{9}$/', $d['telefono'])) {
+            return 'El teléfono debe tener 9 dígitos (solo números, ej. 987654321).';
+        }
+        if ($d['email'] !== null &&!filter_var($d['email'], FILTER_VALIDATE_EMAIL)) {
             return 'El email no es válido.';
         }
         return '';
