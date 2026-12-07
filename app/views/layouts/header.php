@@ -23,6 +23,10 @@ $colorPrimario = $clinica['color_primario'] ?? '#0d6efd';
 <body>
 <header class="topbar">
     <div class="marca">
+        <button class="btn btn-light btn-sm d-md-none me-2" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#menuLateral" aria-controls="menuLateral" aria-label="Abrir menú">
+            <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
         <?php if (!empty($clinica['logo'])): ?>
             <img src="<?= e(asset('images/logos/' . $clinica['logo'])) ?>" alt="Logo">
         <?php endif; ?>

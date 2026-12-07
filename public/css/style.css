@@ -16,14 +16,13 @@ body { background: #f4f6f9; min-height: 100vh; display: flex; flex-direction: co
 .btn-primary { background: var(--color-primario); border-color: var(--color-primario); }
 .btn-primary:hover { filter: brightness(.9); background: var(--color-primario); border-color: var(--color-primario); }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
     .layout { flex-direction: column; }
-    .sidebar { width: 100%; }
 }
 /* Evita que los menús desplegables se corten dentro de las tablas */
 .table-responsive { overflow: visible; }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
     /* En pantallas pequeñas la tabla sí necesita scroll horizontal */
     .table-responsive { overflow-x: auto; }
 }
@@ -36,4 +35,17 @@ body { background: #f4f6f9; min-height: 100vh; display: flex; flex-direction: co
   font-family: "bootstrap-icons";
   src: url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff2") format("woff2"),
        url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff") format("woff");
+}
+/* A7 – En escritorio, Bootstrap quita fondo y borde a offcanvas-md: se restauran */
+@media (min-width: 768px) {
+  .sidebar.offcanvas-md { background-color: #fff !important; border-right: 1px solid #e3e6ea !important; }
+}
+/* A7 – En móvil, el panel ocupa 280 px */
+@media (max-width: 767.98px) {
+  .sidebar.offcanvas-md { --bs-offcanvas-width: 280px; padding: 0; }
+}
+/* A7 – En móvil el encabezado pasa a dos filas en lugar de encimarse */
+@media (max-width: 767.98px) {
+  .topbar { flex-wrap: wrap; gap: .4rem; }
+  .usuario-info { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; font-size: .9rem; }
 }
